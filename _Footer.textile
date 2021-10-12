@@ -1,0 +1,8 @@
+#UTF-8変換
+#$OutputEncoding = [System.Text.Encoding]::GetEncoding(‘Shift_JIS’)
+
+#クリップボードの中身を変数に代入
+$quote = Get-Clipboard -Format Text
+
+#クリップボードの中身を引用タグをつけてhtml形式に変換(body不要？)
+Set-Clipboard -Value "<!DOCTYPE html><html><head><meta charset=”UTF-8″></head><body><blockquote>$quote</blockquote></body></html>"-AsHtml
